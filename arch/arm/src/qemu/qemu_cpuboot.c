@@ -79,6 +79,13 @@ void arm_cpu_boot(int cpu)
 
   arm_fpuconfig();
 
+#if defined(CONFIG_PERCPU_SECTION)
+  CP15_SET(TPIDRPRW, PERCPU_OFFSET * cpu);
+#  ifdef CONFIG_BUILD_PROTECTED
+  CP15_SET(TPIDRURO, USERSPACE->us_offset_percpu * cpu);
+#  endif
+#endif
+
   /* Initialize the Generic Interrupt Controller (GIC) for CPUn (n != 0) */
 
   up_irqinitialize();
