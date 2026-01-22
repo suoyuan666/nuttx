@@ -78,10 +78,6 @@ ifeq ($(CONFIG_ARM64_HAVE_EL3),y)
 CMN_ASRCS += arm64_smccc.S
 endif
 
-ifeq ($(CONFIG_SCHED_THREAD_LODAL),y)
-CMN_ASRCS += arm64_tls.c
-endif
-
 ifeq ($(CONFIG_ARCH_HAVE_BOOT_ENTRY),y)
 CMN_ASRCS += arm64_boot_image.S
 endif
