@@ -36,7 +36,8 @@
 
 /* g_interrupt_context store irq status */
 
-volatile bool g_interrupt_context[CPU_SETSIZE];
+#undef g_interrupt_context
+DEFINE_PER_CPU_BSS(volatile bool, g_interrupt_context);
 
 /****************************************************************************
  * Public Functions
